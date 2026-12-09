@@ -1,0 +1,16 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Python caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local scratch and generated previews
+.tmp/
+tmp/
+*.log

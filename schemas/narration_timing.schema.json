@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "narration_timing contract",
+  "description": "Structural contract for narration_timing; semantic rules are in SKILL.md section 5.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "fps": {
+      "type": "object",
+      "properties": {
+        "numerator": {
+          "type": "integer"
+        },
+        "denominator": {
+          "type": "integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "segments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "narration_id": {
+            "type": "string"
+          },
+          "shot_id": {
+            "type": "string"
+          },
+          "audio_path": {
+            "type": "string"
+          },
+          "duration_ms": {
+            "type": "integer"
+          },
+          "start_frame": {
+            "type": "integer"
+          },
+          "end_frame": {
+            "type": "integer"
+          },
+          "timing_source": {
+            "type": "string"
+          },
+          "alignment_status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "reconciliation": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {}
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "additionalProperties": true,
+  "examples": [
+    {
+      "schema_version": "1.3.0",
+      "fps": {
+        "numerator": 24,
+        "denominator": 1
+      },
+      "segments": [
+        {
+          "narration_id": "n001",
+          "shot_id": "s001",
+          "audio_path": "audio/narration/n001.wav",
+          "duration_ms": 3850,
+          "start_frame": 0,
+          "end_frame": 93,
+          "timing_source": "tts_output",
+          "alignment_status": "measured"
+        }
+      ],
+      "reconciliation": {
+        "status": "approved",
+        "notes": []
+      }
+    }
+  ]
+}

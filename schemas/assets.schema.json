@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "assets contract",
+  "description": "Structural contract for assets; semantic rules are in SKILL.md section 5.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "mime": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "allowed": {
+                "type": "boolean"
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "additionalProperties": true,
+  "examples": [
+    {
+      "schema_version": "1.3.0",
+      "assets": [
+        {
+          "asset_id": "asset_001",
+          "path": "input/assets/reference.png",
+          "type": "image",
+          "mime": "image/png",
+          "size_bytes": 204800,
+          "sha256": "...",
+          "width": 1920,
+          "height": 1080,
+          "description": "A reference image of a product",
+          "tags": [
+            "product",
+            "reference"
+          ],
+          "usage": {
+            "allowed": true,
+            "notes": ""
+          },
+          "status": "available"
+        }
+      ]
+    }
+  ]
+}

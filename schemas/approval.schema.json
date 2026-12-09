@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "approval contract",
+  "description": "Structural contract for the human approval record; semantic rules are in SKILL.md section 7 (Approval Integrity). The schema carries field structure only: it deliberately does not enforce that approved implies a matching artifact hash, because that is a validator rule.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "approval_id": {
+      "type": "string",
+      "description": "Stable id for this decision; referenced by manifest/review entries."
+    },
+    "approved_by": {
+      "type": "string",
+      "description": "Human or recorded decision source."
+    },
+    "approved_at": {
+      "type": "string",
+      "description": "Full ISO-8601 timestamp of the decision; never a truncated display value."
+    },
+    "decision": {
+      "type": "string",
+      "description": "Verbatim decision or short label (for example a default-accept reply)."
+    },
+    "status": {
+      "type": "string",
+      "description": "One of pending_user_approval, approved, rejected, revision_requested, skipped. Derived, not hand-maintained."
+    },
+    "scope": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Artifacts/stages covered by this decision."
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Accepted defaults when the user approves a default plan."
+    },
+    "decisions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Recorded stage decisions (for example a contour representation choice or a pacing exception). A decision changed after review needs a new record, never an edit."
+    },
+    "artifact_hashes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "Project-relative path -> sha256:<hex> byte snapshot at approval time. Must match current bytes to remain valid."
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "additionalProperties": true,
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "approval_id": "apr_example_0001",
+      "approved_by": "user",
+      "approved_at": "2026-01-01T00:00:00+00:00",
+      "decision": "Use defaults",
+      "status": "approved",
+      "scope": [
+        "script",
+        "storyboard",
+        "asset_plan"
+      ],
+      "defaults": {
+        "duration": "5:00 / 300s / 9000f @30fps",
+        "title": "Example project",
+        "format": "16:9 1920x1080"
+      },
+      "artifact_hashes": {
+        "planning/script.json": "sha256:...",
+        "planning/shots.json": "sha256:...",
+        "planning/asset_plan.json": "sha256:..."
+      },
+      "notes": "Approved script, storyboard, and asset plan; enter design freeze."
+    }
+  ]
+}

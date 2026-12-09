@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "graphic_assets contract",
+  "description": "Structural contract for graphic_assets; semantic rules are in SKILL.md section 5.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "style_profiles": {
+      "type": "object",
+      "properties": {
+        "base": {
+          "type": "object",
+          "properties": {
+            "fonts": {
+              "type": "object",
+              "properties": {
+                "family": {
+                  "type": "string"
+                },
+                "math_family": {
+                  "type": "string"
+                },
+                "roles": {
+                  "type": "object",
+                  "properties": {
+                    "title": {
+                      "type": "object",
+                      "properties": {
+                        "size": {
+                          "type": "integer"
+                        },
+                        "weight": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "body": {
+                      "type": "object",
+                      "properties": {
+                        "size": {
+                          "type": "integer"
+                        },
+                        "weight": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "label": {
+                      "type": "object",
+                      "properties": {
+                        "size": {
+                          "type": "integer"
+                        },
+                        "weight": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "footnote": {
+                      "type": "object",
+                      "properties": {
+                        "size": {
+                          "type": "integer"
+                        },
+                        "weight": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            },
+            "palette": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "primary": {
+                  "type": "string"
+                },
+                "accent": {
+                  "type": "string"
+                },
+                "secondary": {
+                  "type": "string"
+                },
+                "background": {
+                  "type": "string"
+                },
+                "grid": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": true
+            },
+            "stroke_widths": {
+              "type": "object",
+              "properties": {
+                "thin": {
+                  "type": "integer"
+                },
+                "normal": {
+                  "type": "integer"
+                },
+                "strong": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": true
+            },
+            "spacing": {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "type": "integer"
+                },
+                "minimum_gap": {
+                  "type": "integer"
+                },
+                "group_gap": {
+                  "type": "integer"
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "height": {
+            "type": "integer"
+          },
+          "has_alpha": {
+            "type": "boolean"
+          },
+          "color_space": {
+            "type": "string"
+          },
+          "style_profile_id": {
+            "type": "string"
+          },
+          "content_bounds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "elements": {
+            "type": "array",
+            "items": {}
+          },
+          "layers": {
+            "type": "array",
+            "items": {}
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "additionalProperties": true,
+  "examples": [
+    {
+      "schema_version": "1.3.0",
+      "style_profiles": {
+        "base": {
+          "fonts": {
+            "family": "Noto Sans",
+            "math_family": "STIX Two Math",
+            "roles": {
+              "title": {
+                "size": 64,
+                "weight": 700
+              },
+              "body": {
+                "size": 36,
+                "weight": 400
+              },
+              "label": {
+                "size": 28,
+                "weight": 500
+              },
+              "footnote": {
+                "size": 22,
+                "weight": 400
+              }
+            }
+          },
+          "palette": {
+            "text": "#202638",
+            "primary": "#315C9B",
+            "accent": "#E39A35",
+            "secondary": "#4E9B91",
+            "background": "#FFFFFF",
+            "grid": "#D9DEE8"
+          },
+          "stroke_widths": {
+            "thin": 2,
+            "normal": 4,
+            "strong": 6
+          },
+          "spacing": {
+            "unit": 8,
+            "minimum_gap": 12,
+            "group_gap": 24
+          }
+        }
+      },
+      "assets": [
+        {
+          "asset_id": "layered_diagram_asset",
+          "source": "graphics/source/layered_diagram.svg",
+          "path": "graphics/prerendered/layered_diagram.svg",
+          "format": "svg",
+          "width": 1600,
+          "height": 900,
+          "has_alpha": true,
+          "color_space": "sRGB",
+          "style_profile_id": "base",
+          "content_bounds": [
+            0.04,
+            0.04,
+            0.92,
+            0.92
+          ],
+          "elements": [],
+          "layers": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "shot_graphics contract",
+  "description": "Structural contract for shot_graphics; semantic rules are in SKILL.md section 5.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "coordinate_system": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "origin": {
+          "type": "string"
+        },
+        "x_range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "y_range": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "shot_id": {
+            "type": "string"
+          },
+          "layout_revision": {
+            "type": "string"
+          },
+          "time_base": {
+            "type": "string"
+          },
+          "fit_policy": {
+            "type": "string"
+          },
+          "canvas": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "integer"
+              },
+              "height": {
+                "type": "integer"
+              },
+              "safe_margin": {
+                "type": "object",
+                "properties": {
+                  "left": {
+                    "type": "number"
+                  },
+                  "right": {
+                    "type": "number"
+                  },
+                  "top": {
+                    "type": "number"
+                  },
+                  "bottom": {
+                    "type": "number"
+                  }
+                },
+                "additionalProperties": true
+              }
+            },
+            "additionalProperties": true
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "region_id": {
+                  "type": "string"
+                },
+                "purpose": {
+                  "type": "string"
+                },
+                "bounds": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "component_id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "role": {
+                  "type": "string"
+                },
+                "region_id": {
+                  "type": "string"
+                },
+                "bounds": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                },
+                "z_index": {
+                  "type": "integer"
+                },
+                "content_ref": {
+                  "type": "string"
+                },
+                "style_ref": {
+                  "type": "string"
+                },
+                "animation": {
+                  "type": "object",
+                  "properties": {
+                    "enter": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "start_frame": {
+                          "type": "integer"
+                        },
+                        "end_frame": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "hold": {
+                      "type": "object",
+                      "properties": {
+                        "start_frame": {
+                          "type": "integer"
+                        },
+                        "end_frame": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": true
+                    },
+                    "exit": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string"
+                        },
+                        "start_frame": {
+                          "type": "integer"
+                        },
+                        "end_frame": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": true
+                    }
+                  },
+                  "additionalProperties": true
+                },
+                "depends_on": {
+                  "type": "array",
+                  "items": {}
+                }
+              },
+              "additionalProperties": true
+            }
+          },
+          "constraints": {
+            "type": "object",
+            "properties": {
+              "avoid_subtitle_region": {
+                "type": "boolean"
+              },
+              "avoid_component_overlap": {
+                "type": "boolean"
+              },
+              "allow_declared_overlap": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "additionalProperties": true,
+  "examples": [
+    {
+      "schema_version": "1.3.0",
+      "coordinate_system": {
+        "type": "normalized",
+        "origin": "top_left",
+        "x_range": [
+          0.0,
+          1.0
+        ],
+        "y_range": [
+          0.0,
+          1.0
+        ]
+      },
+      "shots": [
+        {
+          "shot_id": "s001",
+          "layout_revision": "lay_001",
+          "time_base": "shot_relative",
+          "fit_policy": "anchor_first",
+          "canvas": {
+            "width": 1920,
+            "height": 1080,
+            "safe_margin": {
+              "left": 0.05,
+              "right": 0.05,
+              "top": 0.05,
+              "bottom": 0.08
+            }
+          },
+          "regions": [
+            {
+              "region_id": "main_visual",
+              "purpose": "primary_visual",
+              "bounds": [
+                0.05,
+                0.08,
+                0.62,
+                0.76
+              ]
+            },
+            {
+              "region_id": "explanation",
+              "purpose": "supporting_information",
+              "bounds": [
+                0.7,
+                0.12,
+                0.25,
+                0.65
+              ]
+            },
+            {
+              "region_id": "subtitle_reserved",
+              "purpose": "subtitle_safe_area",
+              "bounds": [
+                0.08,
+                0.84,
+                0.84,
+                0.12
+              ],
+              "reserved": true
+            }
+          ],
+          "components": [
+            {
+              "component_id": "title_01",
+              "type": "text",
+              "role": "title",
+              "region_id": "main_visual",
+              "bounds": [
+                0.08,
+                0.1,
+                0.55,
+                0.12
+              ],
+              "z_index": 20,
+              "content_ref": "graphics.title",
+              "style_ref": "title",
+              "animation": {
+                "enter": {
+                  "type": "fade",
+                  "start_frame": 0,
+                  "end_frame": 12
+                },
+                "hold": {
+                  "start_frame": 12,
+                  "end_frame": 120
+                },
+                "exit": {
+                  "type": "fade",
+                  "start_frame": 120,
+                  "end_frame": 132
+                }
+              },
+              "depends_on": []
+            }
+          ],
+          "constraints": {
+            "avoid_subtitle_region": true,
+            "avoid_component_overlap": true,
+            "allow_declared_overlap": false
+          }
+        }
+      ]
+    }
+  ]
+}
