@@ -1,6 +1,6 @@
 # Bridge and Render Scripts
 
-Version: 1.0.2
+Version: 1.0.3
 
 Invocation reference for the runnable clients in this directory. Protocol,
 preflight requirements, render/worker rules, safety, and report fields are

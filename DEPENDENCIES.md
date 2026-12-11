@@ -1,6 +1,6 @@
 # Document Dependencies
 
-Version: 1.0.2
+Version: 1.0.3
 
 The dependency map for the packaged skill documents. It answers two questions:
 which document must be read before a task, and which documents a rule depends

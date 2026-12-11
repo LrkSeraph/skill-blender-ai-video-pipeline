@@ -1,6 +1,6 @@
 # 3D Scene Guidelines
 
-Version: 1.0.2
+Version: 1.0.3
 
 Depends on: `STAGES.md` §3.7/§3.9; `BLENDER-MCP-BRIDGE.md`; `SCENARIO-PLAYBOOKS.md`.
 Required for: 3D build, blockout, and render acceptance.

@@ -1,6 +1,6 @@
 # Blender MCP Bridge
 
-Version: 1.0.2
+Version: 1.0.3
 
 Depends on: `STAGES.md` §3.7/§3.9; `3D-SCENE-GUIDELINES.md`; `SCENARIO-PLAYBOOKS.md`; `OPERATIONS-MISC.md`.
 Required for: GUI Blender build or render.

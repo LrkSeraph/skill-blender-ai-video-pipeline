@@ -1,6 +1,6 @@
 # 2D Text Scene Guidelines
 
-Version: 1.0.2
+Version: 1.0.3
 
 Depends on: `STAGES.md` §3.6/§3.8; `DATA-CONTRACTS.md` §5.7; `SCENARIO-PLAYBOOKS.md`.
 Required for: 2D layout design and blockout checks.

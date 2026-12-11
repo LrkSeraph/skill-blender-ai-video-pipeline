@@ -1,6 +1,6 @@
 # Data Contracts
 
-Version: 1.0.2
+Version: 1.0.3
 
 Depends on: `SKILL.md` (workflow); `PLANNING-MARKDOWN.md` (script/storyboard pointers).
 Required for: `design`, `build`, `audio`, `compose`; authoring or validating a JSON contract.
@@ -16,7 +16,7 @@ script and storyboard are Markdown; their contract is
 
 JSON remains the machine contract for structural and timing-dense artifacts: project configuration, assets, shot design and graphics, the graphic registry, captions, narration timing, approval, and the manifest. Every JSON document includes a `schema_version`; schema changes must be versioned deliberately. Canonical contracts live in `schemas/`; load the relevant schema when authoring or validating.
 
-The script and storyboard are the exception. They are Markdown artifacts (`planning/script.md`, `planning/storyboard.md`): the authored source and the review document, with no JSON copy and no schema. `PLANNING-MARKDOWN.md` owns their grammar, language rule, and review checks. Later stages read them directly.
+The script and storyboard are Markdown artifacts (`planning/script.md`, `planning/storyboard.md`): the authored source and the review document, with no JSON copy and no schema. `PLANNING-MARKDOWN.md` owns their required constructs, tolerated extras, language rule, and review checks. Later stages read them directly.
 
 ### 5.1 project.json
 
@@ -48,7 +48,7 @@ Contract: `PLANNING-MARKDOWN.md` §5.
 
 - `language` is required and names the language of all prose, review, TTS, and subtitles.
 - Section and narration IDs are stable and unique across the project.
-- The outline table carries the per-section duration estimate, purpose, and assets.
+- The outline tables carry the per-section duration estimate, purpose, and assets.
 - Per-narration duration estimates are not authored; the section duration is the planning estimate and measured duration comes from `narration_timing.json`.
 - Facts carry `confirmed`, `assumption`, or `needs_verification`, with a source where one exists.
 - No render paths, camera coordinates, prompts, subtitle text, or other implementation details.
@@ -60,15 +60,15 @@ The global video timeline and shot sequence. This is an authored Markdown artifa
 
 Contract: `PLANNING-MARKDOWN.md` §6.
 
-- `language` is required and must match `script.md`.
+- `language` is required when no `script.md` is available; when declared it must match, and when omitted it inherits the script's declared language.
 - One `###` block per shot carries the shot ID, start, duration, and production mode.
 - `Captions` lists `captions.json` event IDs and does not define timing; text, style, and range belong to the event.
 - `production_mode` is routing; implementation detail lives in `shot_design.json`.
-- The storyboard carries semantic intent only: no coordinates, lighting, prompts, or subtitle text.
+- The storyboard's machine-read labels carry semantic intent only: no coordinates, lighting, prompts, or subtitle text; implementation detail lives in `shot_design.json` and subtitle text in `captions.json`.
 
 #### Timeline and frame rate
 
-Intervals are left-closed, right-open; the timeline starts at frame `0` and is contiguous. Timecodes are read at `project.json.target.fps`; the storyboard does not declare a frame rate. The interval convention and timecode grammar are owned by `PLANNING-MARKDOWN.md` §4.5 and §6.6. Frame rate is authoritative: changing it invalidates frame-based timing and affected media.
+Intervals are left-closed, right-open; the timeline starts at frame `0` and is contiguous. Timecodes are read at `project.json.target.fps`; the storyboard does not declare a frame rate. The interval convention and timecode rules are owned by `PLANNING-MARKDOWN.md` §4.5 and §6.6. Frame rate is authoritative: changing it invalidates frame-based timing and affected media.
 
 ### 5.5 shot_design.json
 

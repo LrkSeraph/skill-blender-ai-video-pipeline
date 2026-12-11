@@ -1,6 +1,6 @@
 # Operations and Environment Notes
 
-Version: 1.0.2
+Version: 1.0.3
 
 Depends on: none (environment notes).
 Required for: environment-specific workarounds and symptoms.

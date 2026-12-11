@@ -1,6 +1,6 @@
 # Skill Index: When to Read What
 
-Index version: 1.0.2 · covers skill 1.0.2
+Index version: 1.0.3 · covers skill 1.0.3
 
 `SKILL.md` is the entry point and the authority for the workflow, stage list,
 execution model, review, and gate summary. Stage detail is in `STAGES.md`;
@@ -15,7 +15,7 @@ document reference graph and task routing.
 |---|---|---|---|
 | `SKILL.md` | Core workflow, 13-stage table, execution model, review/approval, gate summary; stage and contract detail split into companions | Always, first | Workflow, stage list, execution model, checkpoints; within a companion's scope, the companion controls |
 | `DEPENDENCIES.md` | Document reference graph and task routing | Selecting which owner to load | Map only; no rule |
-| `PLANNING-MARKDOWN.md` | Markdown grammar for `planning/script.md` and `planning/storyboard.md`, the user-language rule, downstream reading rules, review checks | Planning, review, storyboard, or any stage that needs shot timing or narration references | Normative for the Markdown planning artifacts; adds no new stage, and defines the existing planning and storyboard gates |
+| `PLANNING-MARKDOWN.md` | Markdown planning conventions for `planning/script.md` and `planning/storyboard.md`: required constructs, tolerated extras, the user-language rule, downstream reading rules, review checks | Planning, review, storyboard, or any stage that needs shot timing or narration references | Normative for the Markdown planning artifacts; adds no new stage, and defines the existing planning and storyboard gates |
 | `STAGES.md` | Per-stage inputs, tasks, outputs, and stage-specific gates (§3.2–§3.14) | Executing a workflow stage | Normative for stage detail; `SKILL.md` owns the stage list, execution model, and gate summary |
 | `DATA-CONTRACTS.md` | JSON contracts: project, assets, shot design/graphics, graphic registry, captions, narration timing (§5.1–§5.9) | Authoring or validating a JSON contract | Normative for JSON contract semantics; `SKILL.md` §5 indexes it |
 | `PROJECT-LAYOUT.md` | Project tree, path conventions, revision layout | Initializing a project or checking where an artifact belongs | Normative for layout |
@@ -28,13 +28,13 @@ document reference graph and task routing.
 | `schemas/README.md` + `schemas/*.schema.json` | Machine-readable field structure and canonical examples for the remaining JSON contracts; script and storyboard have no schema | Authoring or validating one specific JSON contract | Structural only; semantics stay in `DATA-CONTRACTS.md` |
 | `scripts/README.md` + `scripts/*.py` | Runnable bridge/render tooling: client, preflight, build wrapper, GUI-child launch, evidence capture, scene inspection | Executing a bridge request, preflight, GUI build, GUI-child render, or evidence capture | Implements `BLENDER-MCP-BRIDGE.md`; code never relaxes a rule |
 
-The Blender MCP bridge is a native part of v1.0.2: `BLENDER-MCP-BRIDGE.md`
+The Blender MCP bridge is a native part of the skill: `BLENDER-MCP-BRIDGE.md`
 documents the contract and `scripts/` provides the clients. Read it when the
 GUI Blender is the build/render host; planning and non-Blender work do not
 need it.
 
-The script and storyboard are Markdown in v1.0.2: `PLANNING-MARKDOWN.md`
-documents the grammar and review checks. They have no JSON copy and no schema;
+The script and storyboard are Markdown: `PLANNING-MARKDOWN.md`
+documents the required constructs, tolerated extras, and review checks. They have no JSON copy and no schema;
 later stages read the Markdown directly.
 
 ## Reading order by task
@@ -87,7 +87,7 @@ later stages read the Markdown directly.
 4. Do not copy a rule into a second file. Link to the owning file and change
    the rule once. Bridge mechanics are owned by `BLENDER-MCP-BRIDGE.md`; 3D
    acceptance metrics are owned by `3D-SCENE-GUIDELINES.md` and
-   `SCENARIO-PLAYBOOKS.md` §9; Markdown planning syntax is owned by
+   `SCENARIO-PLAYBOOKS.md` §9; Markdown planning conventions are owned by
    `PLANNING-MARKDOWN.md`; stage detail by `STAGES.md`; JSON contract
    semantics by `DATA-CONTRACTS.md`; layout by `PROJECT-LAYOUT.md`; and
    invalidation by `INCREMENTAL.md`. If two files state the same threshold,

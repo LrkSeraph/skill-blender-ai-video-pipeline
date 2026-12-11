@@ -6,8 +6,8 @@ gates, Markdown planning artifacts, and JSON contracts where structure or
 timing must be machine-checkable, so a long video can be planned, built,
 rendered, composed, and revised without redoing unrelated work.
 
-**Skill version:** `v1.0.2` (see `VERSION`, the `v1.0.2` tag, and `CHANGELOG.md`).
-All skill documents in this release carry `Version: 1.0.2`.
+**Skill version:** `v1.0.3` (see `VERSION`, the release tag, and `CHANGELOG.md`).
+Every packaged document that declares a version is `1.0.3`.
 
 ## What it covers
 
@@ -15,7 +15,8 @@ All skill documents in this release carry `Version: 1.0.2`.
   blockout → render → generate (optional) → encode → audio → compose → verify`.
 - **Markdown planning**: `planning/script.md` and `planning/storyboard.md` are
   the authored planning artifacts, written in the user's review language, with
-  no JSON copy and no converter.
+  no JSON copy and no converter. Required lines are read; additional prose,
+  headings, comments, and labels are welcome.
 - **2D composition**: typography, cards, diagrams, formula layouts, layers,
   selection states, subtitle-safe areas, pre-rendered asset registers.
 - **3D scenes**: camera-relative orientation, warm-white lighting and
@@ -36,7 +37,7 @@ All skill documents in this release carry `Version: 1.0.2`.
 | `SKILL.md` | Entry point; workflow, 13-stage table, execution model, review/approval, gate summary |
 | `INDEX.md` | When to read which companion; precedence rules |
 | `DEPENDENCIES.md` | Document reference graph and task routing |
-| `PLANNING-MARKDOWN.md` | Markdown grammar for the script and storyboard, language rule, downstream reading rules, review checks |
+| `PLANNING-MARKDOWN.md` | Markdown planning conventions for the script and storyboard: required constructs, tolerated extras, language rule, downstream reading rules, review checks |
 | `STAGES.md` | Per-stage inputs, tasks, outputs, and stage-specific gates |
 | `DATA-CONTRACTS.md` | JSON data contracts for the structural and timing artifacts |
 | `PROJECT-LAYOUT.md` | Project tree and path conventions |
@@ -64,7 +65,9 @@ Then start with `SKILL.md`; `INDEX.md` routes to the companion that matches the
 task. The pipeline does not require every stage: shots select a
 `production_mode` (`blender`, `ai_video`, `blender_ai`, `footage`, `ffmpeg`).
 Planning starts from `planning/script.md`; see
-`examples/markdown-planning/` for the structure.
+`examples/markdown-planning/` for one arrangement. The examples are
+illustrations, not templates: extra prose, headings, comments, and labels are
+allowed.
 
 The Blender MCP bridge is included as `BLENDER-MCP-BRIDGE.md` and `scripts/`.
 It is optional: use it when a running GUI Blender is the build/render host.
@@ -112,9 +115,9 @@ copy the tools you need or call them by path.
 ## Versioning
 
 - `VERSION` / git tags use `MAJOR.MINOR.PATCH` and identify the skill release;
-  this release is `1.0.2`.
+  this release is `1.0.3`.
 - Each document keeps its own `Version:` line; in this release all are
-  `1.0.2`, and `INDEX.md` states the `SKILL.md` revision it covers.
+  `1.0.3`, and `INDEX.md` states the `SKILL.md` revision it covers.
 - Schema changes are versioned deliberately; all JSON documents carry
   `schema_version`. `script.md` and `storyboard.md` are Markdown and have no
   schema.

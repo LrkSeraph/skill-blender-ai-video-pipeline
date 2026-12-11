@@ -4,7 +4,7 @@ description: A reproducible and incremental AI-assisted video production
   video generation, and FFmpeg with ASS subtitles for media processing
   and composition. Companion references are routed by INDEX.md.
 name: blender-ai-video-pipeline
-version: 1.0.2
+version: 1.0.3
 ---
 
 # Blender AI Video Pipeline
@@ -152,7 +152,7 @@ authority.
 
 JSON is the contract for structural and timing-dense artifacts; the script and
 storyboard are Markdown. Per-contract detail is in `DATA-CONTRACTS.md` §5; the
-Markdown grammar and review checks are in `PLANNING-MARKDOWN.md`; approval
+Markdown planning conventions and review checks are in `PLANNING-MARKDOWN.md`; approval
 records are in §7; the manifest is in `INCREMENTAL.md`.
 
 ---
@@ -188,6 +188,8 @@ Approval is recorded in `planning/approval.json` as one record per decision. Non
 ### User-Facing Review and Approval
 
 Human-readable review uses the planning artifacts themselves. For Markdown-authored planning, present `planning/script.md` and `planning/storyboard.md` directly; do not generate a second preview. Machine-readable artifacts stay authoritative, and reviews never become independent sources.
+
+The Markdown may carry extra prose, notes, comments, tables, and labels beyond the required constructs. Present it as the author wrote it; do not require the example's exact layout or punctuation, and do not treat extra human material as a defect.
 
 #### Script Approval
 

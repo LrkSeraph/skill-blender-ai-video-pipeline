@@ -4,6 +4,54 @@ All notable changes to this skill are recorded here. The version applies to
 the skill release and to the documents it packages (`VERSION`, git tags, and
 each document's `Version:` line).
 
+## v1.0.3 — 2026-12-11
+
+Relaxes the Markdown planning format so the script and storyboard read as
+human documents rather than a second JSON schema. Required content is still
+recognizable; extra material is welcome. No new artifact or stage, and no JSON
+contract change.
+
+Changed:
+
+- `PLANNING-MARKDOWN.md` is now a document convention, not a strict body
+  grammar. A section or shot may contain any Markdown; readers find the
+  required lines and ignore the rest. Free prose, subheadings, tables, images,
+  and comments are no longer defects.
+- Front matter is optional. `title` falls back to the first H1, then the
+  filename stem. `language` may be declared in front matter or a
+  `**Language**` line; the storyboard may inherit the script's language.
+- The outline accepts one or more tables, free column order, extra columns,
+  rows in any order, and duplicate rows merged per column with the last
+  non-empty cell winning.
+- Section headings accept `·`, `|`, `｜`, plus dash/colon for known IDs. Shot
+  headings accept `·`, `|`, `｜`, plus a dash when the next field is a start
+  time. A heading outside those shapes is ordinary prose; a shot heading with
+  an unambiguous separator but missing fields is malformed.
+- Shot and section labels are matched case-insensitively, may repeat with the
+  last non-empty value winning, and may be extended with unknown labels that
+  readers ignore.
+- Fact bullets are recognized anywhere in a section by their status marker; a
+  `**Facts**` block boundary is no longer required. Bullets without a status
+  are prose, not errors.
+- The script review and storyboard structural checks review the required
+  content, not the arrangement; format tolerance is explicitly not a defect.
+- Downstream reading rules require tolerant field lookup and forbid a reader
+  that rejects extra content or the example's exact punctuation.
+- The English examples show allowed extras and two accepted separators; they
+  are illustrations, not templates.
+- `INDEX.md`, `README.md`, `SKILL.md`, `STAGES.md`, and `DATA-CONTRACTS.md`
+  describe the planning format as conventions with tolerated extras.
+- All packaged documents are at `1.0.3` (`VERSION`, `Version:` lines, and the
+  `SKILL.md` front matter).
+
+Compatibility:
+
+- No project migration. Every v1.0.2 script and storyboard remains valid and
+  readable, including the strict v1.0.2 layout. A formatting-only rewrite still
+  changes approved bytes and needs a new approval.
+- No required content was added; some requirements were relaxed. Approval
+  records, JSON schemas, the stage list, and gate meanings are unchanged.
+
 ## v1.0.2 — 2026-12-11
 
 Makes the script and storyboard Markdown-only planning artifacts. This is a

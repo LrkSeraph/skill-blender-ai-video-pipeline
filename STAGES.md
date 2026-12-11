@@ -1,6 +1,6 @@
 # Workflow Stages
 
-Version: 1.0.2
+Version: 1.0.3
 
 Depends on: `SKILL.md` (workflow, stage list, gates); `PLANNING-MARKDOWN.md`, `DATA-CONTRACTS.md`, `INCREMENTAL.md` (stage inputs); `2D-TEXT-SCENE-GUIDELINES.md`, `3D-SCENE-GUIDELINES.md`, `BLENDER-MCP-BRIDGE.md`, `SCENARIO-PLAYBOOKS.md` (specialized gates).
 Required for: executing any of the 13 stages.
@@ -30,7 +30,7 @@ Initial narrative plan. In: `project.json`, `planning/assets.json`, project brie
 
 Tasks: central message; audience and narrative approach; narration; sections; section duration estimates; associate source assets; record claims needing verification. Per-narration duration estimates are not authored; measured timing belongs to `narration_timing.json`.
 
-Out: `planning/script.md`, written in the user's review language (`language` in front matter). The script is semantic only — no Blender-specific implementation details.
+Out: `planning/script.md`, written in the user's review language (`language` in front matter or a `**Language**` line). The script is semantic only — no Blender-specific implementation details. Extra prose, notes, comments, and labels are allowed; only the constructs documented in `PLANNING-MARKDOWN.md` are read.
 
 ### 3.4 Stage: review
 
@@ -38,11 +38,11 @@ Review the script before storyboarding.
 
 Dimensions: factual accuracy, logical consistency, narrative coherence, redundancy, readability/language quality, audience suitability, estimated duration, brief consistency.
 
-Tasks: review each section in the declared language; identify unsupported claims and logical gaps; check narration duration; propose revisions; produce the reviewed version; record the dimension results.
+Tasks: review each section in the declared language; identify unsupported claims and logical gaps; check narration duration; propose revisions; produce the reviewed version; record findings in `review.notes`, with only `language` and `facts` as statuses.
 
-Out: updated `planning/script.md`; review findings and dimension results in the `review` object of the script record in `planning/approval.json`. No `script_review.json`. Distinguish verified facts, assumptions, and claims needing external verification.
+Out: updated `planning/script.md`; review findings in `review.notes` and the `language`/`facts` statuses in the `review` object of the script record in `planning/approval.json`. No `script_review.json`. Distinguish verified facts, assumptions, and claims needing external verification.
 
-Gate: critical factual/logical issues resolved and the review dimension results recorded in `approval.json` before storyboarding.
+Gate: critical factual/logical issues resolved and `language`/`facts` recorded in `approval.json` before storyboarding.
 
 ### 3.5 Stage: storyboard
 
@@ -52,7 +52,7 @@ Tasks: sections into shots; unique shot IDs; duration and timeline position; nar
 
 Out: `planning/storyboard.md`, written in the same `language` as the script; `planning/captions.json` if subtitles are generated here.
 
-Requirements: clear narrative purpose per shot; boundaries aligned with narration/visual rhythm; consecutive shots maintain reasonable visual continuity; an omitted `Transition` means `cut`; no gaps or overlaps — represent a deliberate empty beat as a shot; no visual implementation descriptions in `storyboard.md`; exactly one authoritative source for subtitle timing and text.
+Requirements: clear narrative purpose per shot; boundaries aligned with narration/visual rhythm; consecutive shots maintain reasonable visual continuity; an omitted `Transition` means `cut`; no gaps or overlaps — represent a deliberate empty beat as a shot; no visual implementation descriptions in `storyboard.md`; exactly one authoritative source for subtitle timing and text. Extra context is allowed; keep it out of the machine-read labels when it belongs to design rather than the board.
 
 ### 3.6 Stage: design
 

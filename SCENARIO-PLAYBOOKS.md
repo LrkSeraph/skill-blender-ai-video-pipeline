@@ -1,6 +1,6 @@
 # Scenario Playbooks
 
-Version: 1.0.2
+Version: 1.0.3
 
 Depends on: `STAGES.md`; `2D-TEXT-SCENE-GUIDELINES.md`; `3D-SCENE-GUIDELINES.md`; `BLENDER-MCP-BRIDGE.md`; `INCREMENTAL.md`.
 Required for: the high-variance scenarios it lists.
