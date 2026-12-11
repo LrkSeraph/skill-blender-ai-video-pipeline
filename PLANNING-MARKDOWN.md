@@ -1,6 +1,6 @@
 # Markdown Planning Sources
 
-Version: 1.0.3
+Version: 1.0.4
 
 Depends on: `SKILL.md` (workflow and gates).
 Required for: `plan`, `review`, `storyboard`; any stage that reads shot timing or narration.

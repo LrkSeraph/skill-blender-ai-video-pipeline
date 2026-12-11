@@ -1,6 +1,6 @@
 # Workflow Stages
 
-Version: 1.0.3
+Version: 1.0.4
 
 Depends on: `SKILL.md` (workflow, stage list, gates); `PLANNING-MARKDOWN.md`, `DATA-CONTRACTS.md`, `INCREMENTAL.md` (stage inputs); `2D-TEXT-SCENE-GUIDELINES.md`, `3D-SCENE-GUIDELINES.md`, `BLENDER-MCP-BRIDGE.md`, `SCENARIO-PLAYBOOKS.md` (specialized gates).
 Required for: executing any of the 13 stages.

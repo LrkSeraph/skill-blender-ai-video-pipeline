@@ -1,6 +1,6 @@
 # Incremental Update System
 
-Version: 1.0.3
+Version: 1.0.4
 
 Depends on: `SKILL.md` (approval and workflow).
 Required for: rerun and invalidation decisions; manifest maintenance.

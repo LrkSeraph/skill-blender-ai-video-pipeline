@@ -6,8 +6,8 @@ gates, Markdown planning artifacts, and JSON contracts where structure or
 timing must be machine-checkable, so a long video can be planned, built,
 rendered, composed, and revised without redoing unrelated work.
 
-**Skill version:** `v1.0.3` (see `VERSION`, the release tag, and `CHANGELOG.md`).
-Every packaged document that declares a version is `1.0.3`.
+**Skill version:** `v1.0.4` (see `VERSION`, the release tag, and `CHANGELOG.md`).
+Every packaged document that declares a version is `1.0.4`.
 
 ## What it covers
 
@@ -53,12 +53,13 @@ Every packaged document that declares a version is `1.0.3`.
 
 ## Use with an agent
 
-Copy (or symlink) this directory into your agent's skills directory. For a
-workspace that loads skills from `.skills/`:
+Copy (or symlink) this directory into a skills root your agent scans. DeepSeek
+Harness scans `<project>/.dsh/skills/`, `<project>/.agents/skills/`,
+`~/.dsh/skills/`, and `~/.agents/skills/`. For a project workspace:
 
 ```bash
-mkdir -p .skills
-cp -R blender-ai-video-pipeline .skills/
+mkdir -p .dsh/skills
+cp -R blender-ai-video-pipeline .dsh/skills/
 ```
 
 Then start with `SKILL.md`; `INDEX.md` routes to the companion that matches the
@@ -112,12 +113,36 @@ copy the tools you need or call them by path.
 8. **Scripts implement, documents govern.** A tool that disagrees with its
    owning reference is a defect; running a command never relaxes a gate.
 
+## Roadmap
+
+Prioritize a reliable end-to-end pipeline over broad feature coverage.
+
+1. **Core data and validation.** JSON schemas for the remaining structural
+   contracts; project directory initialization; asset inventory; Markdown
+   review and timeline checks; manifest and content hashing; dependency
+   tracking.
+2. **Blender integration.** Scene configuration format; tested Blender Builder
+   scripts; automated blockout rendering; final frame rendering; revisioned
+   control-map generation.
+3. **Media pipeline.** Shot encoding; shot concatenation; audio mixing; TTS
+   adapter; narration timing metadata; ASS generation; FFmpeg composition;
+   FFprobe validation.
+4. **AI video integration.** Common AI Video Adapter; provider task management;
+   candidate management; control-map integration; quality fallback; failure
+   recovery.
+5. **Incremental orchestration.** Dependency tracking; cache validation; stage
+   invalidation; revision management; automated verification reports.
+
+The first milestone is a complete video from Blender-rendered shots, narration,
+ASS subtitles, and FFmpeg composition. AI video generation is then added as an
+optional stage, not a mandatory dependency.
+
 ## Versioning
 
 - `VERSION` / git tags use `MAJOR.MINOR.PATCH` and identify the skill release;
-  this release is `1.0.3`.
+  this release is `1.0.4`.
 - Each document keeps its own `Version:` line; in this release all are
-  `1.0.3`, and `INDEX.md` states the `SKILL.md` revision it covers.
+  `1.0.4`, and `INDEX.md` states the `SKILL.md` revision it covers.
 - Schema changes are versioned deliberately; all JSON documents carry
   `schema_version`. `script.md` and `storyboard.md` are Markdown and have no
   schema.

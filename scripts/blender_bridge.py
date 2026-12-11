@@ -3,7 +3,7 @@
 
 This module is the shared client used by the other scripts in this directory.
 It implements the protocol documented in ``BLENDER-MCP-BRIDGE.md`` for the
-``blender-ai-video-pipeline`` skill (v1.0.1):
+``blender-ai-video-pipeline`` skill (v1.0.4):
 
 * one UTF-8 JSON object plus ``\\0`` per TCP connection;
 * one response JSON object plus ``\\0``;

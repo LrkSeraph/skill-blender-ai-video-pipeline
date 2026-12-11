@@ -1,6 +1,6 @@
 # Skill Index: When to Read What
 
-Index version: 1.0.3 · covers skill 1.0.3
+Index version: 1.0.4 · covers skill 1.0.4
 
 `SKILL.md` is the entry point and the authority for the workflow, stage list,
 execution model, review, and gate summary. Stage detail is in `STAGES.md`;

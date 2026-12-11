@@ -1,10 +1,10 @@
 ---
-description: A reproducible and incremental AI-assisted video production
-  pipeline using Blender for deterministic scene control, optional AI
-  video generation, and FFmpeg with ASS subtitles for media processing
-  and composition. Companion references are routed by INDEX.md.
 name: blender-ai-video-pipeline
-version: 1.0.3
+description: Builds reproducible, incremental AI-assisted videos with deterministic Blender scene control, optional AI video generation, and FFmpeg/ASS media processing and composition. Use when planning, reviewing, storyboarding, designing, running a blockout, building, rendering, encoding, composing, or verifying a Blender/FFmpeg video project with narration, subtitles, or AI-generated shots.
+license: MIT
+compatibility: Requires Blender 5.x for 3D shots, FFmpeg and FFprobe with libass, and Python 3.12+ (bridge scripts 3.10+); optional AI video provider and GUI Blender MCP add-on.
+metadata:
+  version: "1.0.4"
 ---
 
 # Blender AI Video Pipeline
@@ -435,29 +435,8 @@ In a shared workspace, declare one writer per shared artifact and serialize the 
 
 ## 13. Implementation Priorities
 
-Prioritize a reliable end-to-end pipeline over broad feature coverage.
-
-### Phase 1: Core data and validation
-
-JSON schemas for the remaining structural contracts; project directory initialization; asset inventory; Markdown review and timeline checks; manifest and content hashing; dependency tracking.
-
-### Phase 2: Blender integration
-
-Scene configuration format; tested Blender Builder scripts; automated blockout rendering; final frame rendering; revisioned control-map generation.
-
-### Phase 3: Media pipeline
-
-Shot encoding; shot concatenation; audio mixing; TTS adapter; narration timing metadata; ASS generation; FFmpeg composition; FFprobe validation.
-
-### Phase 4: AI video integration
-
-Common AI Video Adapter; provider task management; candidate management; control-map integration; quality fallback; failure recovery.
-
-### Phase 5: Incremental orchestration
-
-Dependency tracking; cache validation; stage invalidation; revision management; automated verification reports.
-
-The first milestone is a complete video from Blender-rendered shots, narration, ASS subtitles, and FFmpeg composition. AI video generation is then added as an optional stage, not a mandatory dependency.
+The phased implementation roadmap and the first milestone are in `README.md`
+under "Roadmap". They guide building the pipeline and add no stage or gate.
 
 ---
 

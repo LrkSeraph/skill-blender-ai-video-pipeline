@@ -1,6 +1,6 @@
 # Data Contracts
 
-Version: 1.0.3
+Version: 1.0.4
 
 Depends on: `SKILL.md` (workflow); `PLANNING-MARKDOWN.md` (script/storyboard pointers).
 Required for: `design`, `build`, `audio`, `compose`; authoring or validating a JSON contract.

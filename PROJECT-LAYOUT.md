@@ -1,6 +1,6 @@
 # Project Layout
 
-Version: 1.0.3
+Version: 1.0.4
 
 Depends on: `SKILL.md` (artifact names and workflow).
 Required for: project initialization; path and artifact placement checks.

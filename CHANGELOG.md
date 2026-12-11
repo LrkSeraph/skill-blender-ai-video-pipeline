@@ -4,6 +4,18 @@ All notable changes to this skill are recorded here. The version applies to
 the skill release and to the documents it packages (`VERSION`, git tags, and
 each document's `Version:` line).
 
+## v1.0.4 — 2026-12-12
+
+Aligns the package metadata with the Agent Skills specification: the
+frontmatter carries only spec fields, `description` gains when-to-use
+triggers, and skill version references are unified at `1.0.4`. README skill
+roots and the bridge client docstring are corrected, and the roadmap moves
+from `SKILL.md` §13. No workflow, stage, gate, JSON contract, or project
+artifact changes.
+
+Compatibility: no project migration; the Blender add-on, script tool, and
+report schema versions are independent and unchanged.
+
 ## v1.0.3 — 2026-12-11
 
 Relaxes the Markdown planning format so the script and storyboard read as
