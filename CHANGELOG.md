@@ -4,6 +4,78 @@ All notable changes to this skill are recorded here. The version applies to
 the skill release and to the documents it packages (`VERSION`, git tags, and
 each document's `Version:` line).
 
+## v1.0.2 — 2026-12-11
+
+Makes the script and storyboard Markdown-only planning artifacts. This is a
+breaking planning-format change: `script.json`, `shots.json`, and
+`script_review.json` and their schemas are removed, and no Markdown-to-JSON
+compiler is added.
+
+Added:
+
+- `PLANNING-MARKDOWN.md` — normative grammar for `planning/script.md` and
+  `planning/storyboard.md`: front matter, the user-language rule, the outline
+  and shot blocks, downstream reading rules, review checks, and migration.
+- `STAGES.md`, `DATA-CONTRACTS.md`, `PROJECT-LAYOUT.md`, and `INCREMENTAL.md`
+  — the four specialized bodies moved out of `SKILL.md` §3–§6 so the entry
+  point fits in one load and is read once.
+- `DEPENDENCIES.md` — document reference graph and task routing; every
+  companion carries `Depends on` / `Required for` banners.
+- `SKILL.md` §0 reading contract, a `Read first` column in the stage table, and
+  a `spec: <file> §N` field in stage reports, so a skipped companion is
+  visible.
+- `examples/markdown-planning/` — English placeholder script and storyboard
+  examples; the structure is language-independent, and the CJK aliases remain
+  available for projects reviewed in Chinese.
+
+Changed:
+
+- `plan` writes `planning/script.md` in the user's review language; `review`
+  updates it and records findings in the `review` object of
+  the script record in `planning/approval.json`; `storyboard` writes
+  `planning/storyboard.md`.
+- `approval.json` keeps one record per decision; when the script and
+  storyboard decisions both exist they live under `approvals[]`, and the
+  storyboard approval does not overwrite the script approval. A file is either
+  one top-level record or `approvals[]`, never both; the schema rejects the
+  mixed form. A decision is looked up by `scope`, because the storyboard
+  record also hashes the script.
+- The planning review record is a small summary (`language`, `facts` or
+  `structure`, `notes`) plus free-form notes. The 24 per-dimension status keys
+  from the first draft are gone; human judgement is prose, not a validation
+  key. Old `checks.*.issues[]` and `revision_notes[]` become review notes.
+- Per-narration `estimated_duration_frames` is no longer authored; the section
+  duration is the planning estimate and measured duration comes from
+  `narration_timing.json`.
+- IDs outside the documented character set are normalized during migration,
+  with a mapping table and new approval records; matching IDs are preserved.
+- Script and storyboard approvals present the Markdown directly. The generated
+  `script_preview.md` and `storyboard_preview.md` are no longer produced.
+- Planning, storyboard, design/build, approval, and invalidation rules now
+  reference the Markdown artifacts; timeline and coverage checks are recorded
+  during review instead of being computed by a tool.
+- The storyboard no longer declares `fps`: the `captions.json.fps` comparison
+  to a storyboard rate is removed, and `shot_design.production_mode` joins to
+  the storyboard instead of `shots.json`.
+- `INDEX.md`, `README.md`, `schemas/README.md`, and the `approval`/`manifest`
+  schema examples reference the Markdown paths.
+- All packaged documents bumped to `Version: 1.0.2`; `VERSION` is `1.0.2`.
+
+Removed:
+
+- `planning/script.json`, `planning/shots.json`, and
+  `planning/script_review.json` from the project contract.
+- `schemas/script.schema.json`, `schemas/shots.schema.json`, and
+  `schemas/script_review.schema.json`.
+
+Compatibility:
+
+- Breaking planning-format change. Existing projects must migrate; v1.0.1
+  remains available for projects that stay on JSON planning.
+- Remaining JSON contracts keep their constraints; the approval schema gains
+  optional `approvals[]` and `review` properties, and the example paths change
+  to `.md`.
+
 ## v1.0.1 — 2026-12-11
 
 Adds native Blender MCP bridge support to the pipeline. No JSON schema or

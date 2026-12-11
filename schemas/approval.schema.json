@@ -1,90 +1,201 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "approval contract",
-  "description": "Structural contract for the human approval record; semantic rules are in SKILL.md section 7 (Approval Integrity). The schema carries field structure only: it deliberately does not enforce that approved implies a matching artifact hash, because that is a validator rule.",
+  "description": "Structural contract for human approval records. One file is either a single top-level record or {schema_version, approvals[]}; the two forms must not be mixed. Find the current decision for a scope by its latest approved_at (older records are historical), then validate its artifact_hashes against the current bytes; a storyboard record also hashes its input script, so hashes are not a lookup key. scope is required: planning uses script or storyboard, and blockout/sample/design records name their stage and shot. approved implies a matching hash, which is a validator rule, not a schema rule. approval_id uniqueness across approvals[] and a real timestamp in approved_at are semantic rules: format is annotated, not enforced.",
   "type": "object",
+  "required": [
+    "schema_version"
+  ],
   "properties": {
     "schema_version": {
       "type": "string"
     },
-    "approval_id": {
-      "type": "string",
-      "description": "Stable id for this decision; referenced by manifest/review entries."
-    },
-    "approved_by": {
-      "type": "string",
-      "description": "Human or recorded decision source."
-    },
-    "approved_at": {
-      "type": "string",
-      "description": "Full ISO-8601 timestamp of the decision; never a truncated display value."
-    },
-    "decision": {
-      "type": "string",
-      "description": "Verbatim decision or short label (for example a default-accept reply)."
-    },
-    "status": {
-      "type": "string",
-      "description": "One of pending_user_approval, approved, rejected, revision_requested, skipped. Derived, not hand-maintained."
-    },
-    "scope": {
+    "approvals": {
       "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
       "items": {
-        "type": "string"
+        "$ref": "#/$defs/approvalRecord"
       },
-      "description": "Artifacts/stages covered by this decision."
-    },
-    "defaults": {
-      "type": "object",
-      "additionalProperties": true,
-      "description": "Accepted defaults when the user approves a default plan."
-    },
-    "decisions": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string"
-      },
-      "description": "Recorded stage decisions (for example a contour representation choice or a pacing exception). A decision changed after review needs a new record, never an edit."
-    },
-    "artifact_hashes": {
-      "type": "object",
-      "additionalProperties": {
-        "type": "string"
-      },
-      "description": "Project-relative path -> sha256:<hex> byte snapshot at approval time. Must match current bytes to remain valid."
-    },
-    "notes": {
-      "type": "string"
+      "description": "One record per decision when more than one decision must persist. A storyboard approval must not overwrite the script approval; a duplicate approval_id is a semantic error the schema cannot express."
     }
   },
-  "required": [
-    "schema_version"
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "approvals"
+        ]
+      },
+      "then": {
+        "propertyNames": {
+          "enum": [
+            "schema_version",
+            "approvals"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "not": {
+          "required": [
+            "approvals"
+          ]
+        }
+      },
+      "then": {
+        "$ref": "#/$defs/approvalRecord"
+      }
+    }
   ],
-  "additionalProperties": true,
+  "$defs": {
+    "review": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "language": {
+          "type": "string",
+          "description": "Language check result, for example passed. Script and storyboard records carry it."
+        },
+        "structure": {
+          "type": "string",
+          "description": "Storyboard structural checks result; the checklist is PLANNING-MARKDOWN.md section 8.3."
+        },
+        "facts": {
+          "type": "string",
+          "description": "Script fact check result; unresolved claims are named in notes."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Free-form human review notes. Use prose for judgement calls; a critical issue blocks approval."
+        }
+      },
+      "additionalProperties": true
+    },
+    "approvalRecord": {
+      "type": "object",
+      "required": [
+        "approval_id",
+        "scope",
+        "status",
+        "artifact_hashes"
+      ],
+      "properties": {
+        "approval_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable id for this decision; unique within the file."
+        },
+        "approved_by": {
+          "type": "string",
+          "description": "Human or recorded decision source."
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Full ISO-8601 timestamp of the decision; never a truncated display value. The format is annotated, not enforced by all validators."
+        },
+        "decision": {
+          "type": "string",
+          "description": "Verbatim decision or short label (for example a default-accept reply)."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending_user_approval",
+            "approved",
+            "rejected",
+            "revision_requested",
+            "skipped"
+          ],
+          "description": "Decision state; derived, not hand-maintained."
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          },
+          "description": "Artifacts/stages covered by this decision; the lookup key for a record. Required so a decision is reachable without relying on hashes."
+        },
+        "defaults": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Accepted defaults when the user approves a default plan."
+        },
+        "decisions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Recorded stage decisions (for example a contour representation choice or a pacing exception). A decision changed after review needs a new record, never an edit."
+        },
+        "artifact_hashes": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Project-relative path -> sha256:<hex> byte snapshot at approval time. Must match current bytes to remain valid. A storyboard record also carries its input script hash; the path set is validated per scope."
+        },
+        "review": {
+          "$ref": "#/$defs/review"
+        },
+        "feedback": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
   "examples": [
     {
       "schema_version": "1.0.0",
-      "approval_id": "apr_example_0001",
-      "approved_by": "user",
-      "approved_at": "2026-01-01T00:00:00+00:00",
-      "decision": "Use defaults",
-      "status": "approved",
-      "scope": [
-        "script",
-        "storyboard",
-        "asset_plan"
-      ],
-      "defaults": {
-        "duration": "5:00 / 300s / 9000f @30fps",
-        "title": "Example project",
-        "format": "16:9 1920x1080"
-      },
-      "artifact_hashes": {
-        "planning/script.json": "sha256:...",
-        "planning/shots.json": "sha256:...",
-        "planning/asset_plan.json": "sha256:..."
-      },
-      "notes": "Approved script, storyboard, and asset plan; enter design freeze."
+      "approvals": [
+        {
+          "approval_id": "apr_script_001",
+          "approved_by": "user",
+          "approved_at": "2026-12-11T10:00:00Z",
+          "decision": "approved",
+          "status": "approved",
+          "scope": [
+            "script"
+          ],
+          "artifact_hashes": {
+            "planning/script.md": "sha256:..."
+          },
+          "review": {
+            "language": "passed",
+            "facts": "passed",
+            "notes": "Readability, redundancy, audience fit, and brief consistency reviewed."
+          },
+          "feedback": ""
+        },
+        {
+          "approval_id": "apr_storyboard_001",
+          "approved_by": "user",
+          "approved_at": "2026-12-11T12:00:00Z",
+          "decision": "approved",
+          "status": "approved",
+          "scope": [
+            "storyboard"
+          ],
+          "artifact_hashes": {
+            "planning/script.md": "sha256:...",
+            "planning/storyboard.md": "sha256:..."
+          },
+          "review": {
+            "language": "passed",
+            "structure": "passed",
+            "notes": "Timeline, coverage, narration binding, frames, modes, transitions, and semantic-only checks passed."
+          },
+          "feedback": ""
+        }
+      ]
     }
   ]
 }

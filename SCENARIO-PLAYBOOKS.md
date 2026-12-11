@@ -1,6 +1,9 @@
 # Scenario Playbooks
 
-Version: 1.0.1
+Version: 1.0.2
+
+Depends on: `STAGES.md`; `2D-TEXT-SCENE-GUIDELINES.md`; `3D-SCENE-GUIDELINES.md`; `BLENDER-MCP-BRIDGE.md`; `INCREMENTAL.md`.
+Required for: the high-variance scenarios it lists.
 
 Normative companion to `SKILL.md` and `2D-TEXT-SCENE-GUIDELINES.md` for
 high-variance scenarios that cause expensive rework when handled generically.
@@ -239,7 +242,7 @@ mask with music or an unmeasured caption.
 
 ### 6.1 One validator, no parallel status
 
-Per `SKILL.md` §6.1: `manifest.json` status and counts validator-derived from
+Per `INCREMENTAL.md` §6.1: `manifest.json` status and counts validator-derived from
 registries and artifacts, no
 parallel `fixed_status`, manual count, or prose total; the check command
 recomputes both, fails non-zero on missing/stale/invalid, and prints the first
@@ -285,8 +288,8 @@ report and the approval record, never a second source of truth.
 
 The host-preflight checks, required report, and failure handling are
 single-sourced in `BLENDER-MCP-BRIDGE.md` §4; render-child device and
-launch-path evidence is in §7.4/§7.6. The pipeline requirement is `SKILL.md`
-§3.9. This playbook adds only the batch rule:
+launch-path evidence is in §7.4/§7.6. The pipeline requirement is
+`STAGES.md` §3.9. This playbook adds only the batch rule:
 
 - For a multi-shot or multi-batch render, run the preflight once per batch,
   not once per project. A GUI restart, port change, or GUI-child failure

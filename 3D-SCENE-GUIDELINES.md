@@ -1,6 +1,9 @@
 # 3D Scene Guidelines
 
-Version: 1.0.1
+Version: 1.0.2
+
+Depends on: `STAGES.md` §3.7/§3.9; `BLENDER-MCP-BRIDGE.md`; `SCENARIO-PLAYBOOKS.md`.
+Required for: 3D build, blockout, and render acceptance.
 
 Normative 3D-scene companion to `SKILL.md` and `SCENARIO-PLAYBOOKS.md`:
 camera-relative orientation, warm-white lighting and exposure, render-device
@@ -235,7 +238,8 @@ evaluated scene instead of trusting the data-API write.
 - Matrix/equation arrangement, selection states, multi-resolution, frame
   sequences, narration allocation, derived documents, and the metric
   dictionary → `SCENARIO-PLAYBOOKS.md`.
-- Stage definitions, gates, data contracts, approval integrity → `SKILL.md`.
+- Stage detail and gates → `STAGES.md`; JSON contracts → `DATA-CONTRACTS.md`;
+  workflow and approval → `SKILL.md`; planning review → `PLANNING-MARKDOWN.md` §8.
 - Bridge protocol, clients, preflight, GUI-child launch, and troubleshooting →
   `BLENDER-MCP-BRIDGE.md` and `scripts/`.
 - No-git backup, browser/print, GPU namespace, multi-agent writers →

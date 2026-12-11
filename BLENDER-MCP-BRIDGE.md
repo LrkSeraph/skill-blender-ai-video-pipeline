@@ -1,11 +1,14 @@
 # Blender MCP Bridge
 
-Version: 1.0.1
+Version: 1.0.2
+
+Depends on: `STAGES.md` §3.7/§3.9; `3D-SCENE-GUIDELINES.md`; `SCENARIO-PLAYBOOKS.md`; `OPERATIONS-MISC.md`.
+Required for: GUI Blender build or render.
 
 Normative reference for the Blender MCP TCP bridge: setup, clients, code
 execution, build recipes, render launch, device evidence, and troubleshooting.
 It supplements the `build`, `blockout`, and `render` stages; it adds no stage,
-gate, or artifact. Pipeline-side acceptance rules remain in `SKILL.md` §3.7 and
+gate, or artifact. Pipeline-side acceptance rules remain in `STAGES.md` §3.7 and
 §3.9 and `3D-SCENE-GUIDELINES.md` §4–§5; runnable clients live in `scripts/`.
 
 ## 0. In-document index
@@ -55,7 +58,9 @@ Legend:
 | Topic | Owning file |
 |---|---|
 | Wire protocol, clients, preflight mechanics, GUI-child launch, bridge troubleshooting | This guide |
-| Stage definitions, gates, data contracts, approval integrity | `SKILL.md` |
+| Stage detail and stage gates | `STAGES.md` |
+| JSON data contracts | `DATA-CONTRACTS.md` |
+| Workflow, approval integrity, gate summary | `SKILL.md` |
 | 3D orientation, lighting/exposure, device-evidence fields, keyframe acceptance | `3D-SCENE-GUIDELINES.md` |
 | Render-host preflight in scenario workflows | This guide §4; `SCENARIO-PLAYBOOKS.md` §7 is a pointer |
 | Environment-specific symptoms (no VCS, browser/print, shell GPU namespace) | `OPERATIONS-MISC.md` |
@@ -667,7 +672,7 @@ Details that are easy to miss:
   tested environment the detached process was terminated and the log was
   empty.
 - Frame sequence discovery and encoding sort by numeric index, never
-  lexicographically; the full frame contract is owned by `SKILL.md` §3.11.
+  lexicographically; the full frame contract is owned by `STAGES.md` §3.11.
 
 ### 7.3 GUI-child launch
 
@@ -754,7 +759,7 @@ The pipeline-side acceptance fields and metric definitions remain in
 - **Render is correct but too slow**: check the device evidence; a silent CPU
   fallback is the common cause. Do not "fix" it by raising exposure.
 - **Missing frames**: verify the scene selection, frame range, and exact
-  `frame_%05d` path; the numeric frame contract is in `SKILL.md` §3.11.
+  `frame_%05d` path; the numeric frame contract is in `STAGES.md` §3.11.
 
 ## 8. Inspecting and user-facing operations
 
@@ -899,8 +904,9 @@ evidence.
 
 ### 12.3 Authority and isolation
 
-- This guide owns bridge mechanics; `SKILL.md` owns stage gates and artifact
-  contracts; `3D-SCENE-GUIDELINES.md` owns 3D acceptance metrics.
+- This guide owns bridge mechanics; `STAGES.md` owns stage detail and gates;
+  `DATA-CONTRACTS.md` owns the JSON contract semantics;
+  `3D-SCENE-GUIDELINES.md` owns 3D acceptance metrics.
 - A bridge session is a long-lived GUI process. Do not mutate its environment
   for an unrelated child; `run_in_blender.py` restores what it sets.
 - Scope child environment variables with a documented prefix or allowlist.
@@ -912,7 +918,7 @@ evidence.
 - Stop the stage and report the exact prerequisite; do not substitute a
   different Blender process silently.
 - Do not change production mode on failure (`blender_ai` → `blender` needs
-  review; see `SKILL.md` §3.10).
+  review; see `STAGES.md` §3.10).
 - Preserve failed outputs and diagnostics; do not overwrite the only valid
   revision.
 - Bound retries; an idempotent builder may be retried, a non-idempotent one

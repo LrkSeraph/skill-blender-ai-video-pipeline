@@ -1,6 +1,9 @@
 # 2D Text Scene Guidelines
 
-Version: 1.0.1
+Version: 1.0.2
+
+Depends on: `STAGES.md` §3.6/§3.8; `DATA-CONTRACTS.md` §5.7; `SCENARIO-PLAYBOOKS.md`.
+Required for: 2D layout design and blockout checks.
 
 Normative composition and animation rules for text-heavy 2D scenes;
 supplements `SKILL.md`, without replacing its workflow or data contracts.
@@ -223,7 +226,7 @@ pointer, highlight, label, or camera separately.
 ### 7.3 Shared style profile
 
 Every pre-rendered asset in one video uses one shared style profile
-registered in `planning/graphic_assets.json` (`SKILL.md` §5.8); tokens
+registered in `planning/graphic_assets.json` (`DATA-CONTRACTS.md` §5.7); tokens
 defined once, not per image. Minimum contents:
 
 -   Font families and exact files/weights, with fallback for required
@@ -372,7 +375,7 @@ de-emphasize). Use project frames and `[start_frame, end_frame)`.
 Fitting to another duration uses the documented `fit_policy` from
 `shot_graphics.json`; proportional scaling from time zero is forbidden. Anchor
 the first designed beat, distribute slack across gaps, keep declared holds
-where the policy requires (`SKILL.md` §3.6).
+where the policy requires (`STAGES.md` §3.6).
 
 Recommended sequencing: main visual or context before detailed labels; heading
 before its content; process steps in logical order; node before the arrow

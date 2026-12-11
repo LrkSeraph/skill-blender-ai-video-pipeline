@@ -1,6 +1,9 @@
 # Operations and Environment Notes
 
-Version: 1.0.1
+Version: 1.0.2
+
+Depends on: none (environment notes).
+Required for: environment-specific workarounds and symptoms.
 
 Environment-specific playbooks for the Linux workstation used by this
 pipeline. Entries here describe *this environment*, not the production
