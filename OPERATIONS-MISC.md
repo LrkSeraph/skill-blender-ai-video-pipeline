@@ -1,11 +1,15 @@
 # Operations and Environment Notes
 
-Version: 1.0.0
+Version: 1.0.1
 
 Environment-specific playbooks for the Linux workstation used by this
 pipeline. Entries here describe *this environment*, not the production
 contract. Read one section when its symptom matches; do not read this file by
 default. It never relaxes a gate in `SKILL.md`, and it adds no stage.
+
+Bridge mechanics, clients, preflight, and render launch are owned by
+`BLENDER-MCP-BRIDGE.md`; this file keeps only the environment-specific
+symptoms that are not part of that contract.
 
 Each entry states symptom, cause, action, and verification. Paths and
 commands are examples to adapt, not universal constants. A deviation forced
@@ -61,53 +65,37 @@ immediately; there is no lock.
 Verification: `sha256sum` of shared artifacts before/after your turn, and a
 final build + validator run after the last writer finishes.
 
-## 3. Blender MCP bridge: executing build scripts
+## 3. Bridge script execution: environment note
 
-The bridge protocol, client, and preflight are documented in the
-`blender-mcp` skill. Two execution details are easy to miss:
+The outer-result trap, `PROJECT_ROOT`, the wrapper contract, and long-script
+guidance are owned by `BLENDER-MCP-BRIDGE.md` §5–§6 and implemented by
+`scripts/run_in_blender.py`. Do not restate or fork those rules here.
 
-- The bridge returns the `result` variable of the *outer* executed code. A
-  helper that runs `exec(open(script).read())` leaves `result` unset and the
-  client prints `{}`. Wrap the script, exec it in a controlled namespace, and
-  assign the result explicitly. The bundled `mcp_exec.py <file>` sends the
-  file source directly, so that file must itself assign `result`.
-- `__file__` is not reliable in the bridge namespace and `os.getcwd()` is the
-  Blender installation directory, not the workspace. Inject the project root
-  explicitly (for example `PROJECT_ROOT` via the wrapper's environment or
-  namespace) before running a build script.
-- Keep long scripts off the GUI main thread window: split builds, pass an
-  adequate `--timeout`, and render through a separate process.
+On this workstation the two symptoms that most often look like a bridge bug
+are:
 
-Example wrapper (`run_in_blender.py`):
+- **The client prints `{}`**: the script's inner `result` never reached the
+  bridge. Read `BLENDER-MCP-BRIDGE.md` §6.1 and use the wrapper.
+- **The script cannot find the project**: the bridge working directory is the
+  Blender installation directory. Read §6.2 and pass `--root`.
 
-```python
-import os
-ROOT = "<project-root>"
-SCRIPT = os.path.join(ROOT, "scripts", "build_shot.py")
-os.environ["PROJECT_ROOT"] = ROOT
-with open(SCRIPT, encoding="utf-8") as handle:
-    namespace = {"__name__": "__main__", "__file__": SCRIPT}
-exec(compile(handle.read(), SCRIPT, "exec"), namespace)
-result = namespace.get("RESULT") or {}
-```
-
-Verification: preflight reports `status: ok` and `background: false`; the
-returned `result` is a non-empty dict with the expected summary keys.
+Verification: the preflight reports `status: passed` and
+`blender.background: false`, and the wrapper returns a dict with the expected
+keys.
 
 ## 4. GPU and device namespace
 
 On this workstation a background Blender launched from the tool shell can
 fail to see `/dev/nvidia*` and silently rasterize on the CPU (much slower,
 with no error), while a child spawned from the running GUI Blender inherits
-its device namespace. The mechanism and spawn recipe belong to the
-`blender-mcp` skill; the pipeline-side requirement is in
-`3D-SCENE-GUIDELINES.md` §4.
+its device namespace. The mechanism, GUI-child recipe, and required evidence
+are owned by `BLENDER-MCP-BRIDGE.md` §7.3–§7.4; the pipeline-side acceptance
+fields are in `3D-SCENE-GUIDELINES.md` §4.
 
-- Confirm from inside the render process: `nvidia-smi` and the GPU
-  backend/device API, not a shell-side probe alone.
-- Record device name, backend, per-frame seconds, and launch path.
-- If the device is not visible, record a deliberate CPU fallback and its cost;
-  never report a silent CPU render as GPU.
+This file keeps only the environment observation: a shell-side probe can
+succeed while the render child still sees no device, and a GUI-side probe can
+succeed while a shell child fails. Use `scripts/capture_render_evidence.py` in
+the actual render process; never infer the device from the shell alone.
 
 ## 5. Browser, local-file review pages, and print/PDF
 
@@ -173,7 +161,8 @@ driver.quit()
 |---|---|
 | "I cannot undo / compare my edit" | §1 |
 | Manifest/report lost a newer status after validation | §2 |
-| Bridge returns `{}` or cannot find the project | §3 |
-| Render is correct but far too slow; GPU idle | §4 |
+| Bridge returns `{}` or cannot find the project | `BLENDER-MCP-BRIDGE.md` §6, §10 |
+| Bridge refuses connection / times out | `BLENDER-MCP-BRIDGE.md` §2, §10 |
+| Render is correct but far too slow; GPU idle | `BLENDER-MCP-BRIDGE.md` §7.4 + §4 |
 | Review page prints blank/one-column/no background color | §5 |
 | `ffmpeg: Unrecognized option 'vsync'` | §6 |

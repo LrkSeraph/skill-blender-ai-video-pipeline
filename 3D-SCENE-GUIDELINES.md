@@ -1,6 +1,6 @@
 # 3D Scene Guidelines
 
-Version: 1.0.0
+Version: 1.0.1
 
 Normative 3D-scene companion to `SKILL.md` and `SCENARIO-PLAYBOOKS.md`:
 camera-relative orientation, warm-white lighting and exposure, render-device
@@ -126,8 +126,9 @@ The render host is a build dependency. "GPU enabled" is not evidence.
   does not prove the GUI device namespace.
 - If the intended device is not visible, record a deliberate CPU fallback
   with its measured cost. Never describe a silent CPU render as GPU.
-- Bridge mechanics, `mcp_exec.py`, and the GUI-child spawn recipe live in the
-  `blender-mcp` skill; this section owns only what the pipeline must record.
+- Bridge mechanics, the client, preflight, and the GUI-child spawn recipe live
+  in `BLENDER-MCP-BRIDGE.md` §3–§7 and `scripts/`; this section owns only what
+  the pipeline must record.
 
 ## 5. Measured acceptance for rendered keyframes
 
@@ -235,7 +236,7 @@ evaluated scene instead of trusting the data-API write.
   sequences, narration allocation, derived documents, and the metric
   dictionary → `SCENARIO-PLAYBOOKS.md`.
 - Stage definitions, gates, data contracts, approval integrity → `SKILL.md`.
-- Bridge protocol, `mcp_exec.py`, and troubleshooting → the `blender-mcp`
-  skill.
+- Bridge protocol, clients, preflight, GUI-child launch, and troubleshooting →
+  `BLENDER-MCP-BRIDGE.md` and `scripts/`.
 - No-git backup, browser/print, GPU namespace, multi-agent writers →
   `OPERATIONS-MISC.md`.

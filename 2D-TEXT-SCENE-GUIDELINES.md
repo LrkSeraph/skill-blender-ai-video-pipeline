@@ -1,6 +1,6 @@
 # 2D Text Scene Guidelines
 
-Version: 1.0.0
+Version: 1.0.1
 
 Normative composition and animation rules for text-heavy 2D scenes;
 supplements `SKILL.md`, without replacing its workflow or data contracts.

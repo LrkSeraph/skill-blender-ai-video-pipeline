@@ -4,7 +4,7 @@ description: A reproducible and incremental AI-assisted video production
   video generation, and FFmpeg with ASS subtitles for media processing
   and composition. Companion references are routed by INDEX.md.
 name: blender-ai-video-pipeline
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Blender AI Video Pipeline
@@ -246,13 +246,13 @@ Out: `frames/<shot_id>/<revision>/`; `controls/<shot_id>/<revision>/`.
 
 #### Render host preflight
 
-Bridge/GUI session alive and executing commands; render child sees the intended GPU, or deliberate CPU fallback recorded; output directory writable with space for expected frames; Blender version and engine match recorded config.
+Bridge/GUI session alive and executing commands; output directory writable with space for expected frames; Blender version and engine match recorded config. Device visibility and launch path are render-child evidence: record them after the child starts per `BLENDER-MCP-BRIDGE.md` §7.4/§7.6; this preflight is not GPU proof.
 
 If the bridge is unavailable, stop and report the exact prerequisite; never launch an unrelated background Blender process assuming the same GPU/device namespace.
 
 Record host, device, Blender version, and launch path in the render report. Control maps and frames from the same configuration share revision identity; never overwrite previous control-map revisions.
 
-For 3D/EEVEE renders the preflight is not passed by "GPU enabled": record the device name and backend, `nvidia-smi` output captured from inside the render process, per-frame render seconds, and the effective color-management/exposure values the worker actually used. Bridge mechanics and the GUI-child recipe belong to the `blender-mcp` skill; the pipeline-side requirements are in `3D-SCENE-GUIDELINES.md` §4–§5.
+For 3D/EEVEE renders, device proof is render-child evidence, not a host preflight check: after the child starts, record the device name and backend, `nvidia-smi` output captured from inside the render process, per-frame render seconds, and the effective color-management/exposure values the worker actually used. Bridge mechanics, preflight, clients, and the GUI-child recipe belong to `BLENDER-MCP-BRIDGE.md` §4 and §7; the pipeline-side requirements are in `3D-SCENE-GUIDELINES.md` §4–§5.
 
 ### 3.10 Stage: generate
 
@@ -528,6 +528,12 @@ project/
 ```
 
 Paths in project metadata are relative to the project root unless an external path is explicitly required. Outputs are organized by shot and revision; previous revisions must remain available.
+
+The layout above describes the project workspace; the skill documents listed at
+the top are the packaged references. The skill package also ships reusable
+bridge and render tooling in its own `scripts/` directory; that directory is
+not a project artifact directory. Copy or reference it as needed and read
+`BLENDER-MCP-BRIDGE.md` §3 and `scripts/README.md`.
 
 `planning/captions.json` is the authoritative subtitle source; `composition/captions/captions.ass` is derived and must never become the source of truth.
 
@@ -835,7 +841,7 @@ Design-freeze keyframes carry the measured acceptance fields from `SCENARIO-PLAY
 
 ### Render and Generate
 
-Valid resolution/fps; matching frame counts; preflight passed (bridge/session alive, device visible, launch path recorded); versioned hashed control maps; AI metadata recorded; selected outputs pass visual review; failed candidates not promoted.
+Valid resolution/fps; matching frame counts; preflight passed per `BLENDER-MCP-BRIDGE.md` §4 (bridge/session alive, output path checked), with render-child device and launch-path evidence per §7.4/§7.6; versioned hashed control maps; AI metadata recorded; selected outputs pass visual review; failed candidates not promoted.
 
 ### Audio
 
@@ -858,6 +864,7 @@ Media and timeline checks pass; subtitle sync checked; manifest status/counts re
 | `llm` | Planning, review, storyboard, design |
 | `python` | Data validation, orchestration, metadata processing, helper scripts |
 | `blender` | Scene construction, animation, rendering |
+| `blender bridge` | GUI Blender control, build execution, GUI-child render launch (`BLENDER-MCP-BRIDGE.md`) |
 | `ffmpeg` | Encoding, filtering, subtitle rendering, audio mixing, composition |
 | `ffprobe` | Media inspection and validation |
 | `ai_video` | AI video provider integration |
@@ -867,7 +874,7 @@ Executable paths and provider implementations are environment-specific.
 
 Each invocation gets a controlled environment, not ambient variables from interactive apps, GUI sessions, notebooks, MCP servers, or unrelated builds. Define passed variables, use tool-specific names to avoid collisions, and record effective non-secret configuration.
 
-Environment-specific tool fallbacks and evidence — headless GPU namespace, browser/print drivers, a no-VCS workspace, the Blender bridge bootstrap — are recorded in `OPERATIONS-MISC.md`. They adapt the environment; they never relax a gate.
+Environment-specific tool fallbacks and evidence — browser/print drivers, a no-VCS workspace, the shell GPU-namespace symptom — are recorded in `OPERATIONS-MISC.md`. Bridge setup, preflight, and render launch are in `BLENDER-MCP-BRIDGE.md`. They adapt the environment; they never relax a gate.
 
 Verify required tools and capabilities before starting a stage:
 
@@ -876,7 +883,7 @@ Verify required tools and capabilities before starting a stage:
 - Required fonts are installed or bundled.
 - AI provider credentials are available without exposing secrets.
 - TTS service is available when narration generation is required.
-- The Blender bridge is alive with a real execute request for GUI-launched paths; a listening port or TCP connect is not a health check.
+- The Blender bridge is alive with a real execute request for GUI-launched paths; use `scripts/bridge_preflight.py`, not a listening port or TCP connect.
 - The render child sees the intended GPU, or the deliberate CPU fallback is recorded.
 
 ### 9.1 TTS Adapter
@@ -1037,7 +1044,9 @@ The pipeline should produce a video that can be inspected, revised, and incremen
 
 `SCENARIO-PLAYBOOKS.md` is normative for the high-variance scenarios it lists: matrix/equation layout, selection and emphasis states, multi-resolution delivery, long frame sequences and sample derivation, sentence-level narration allocation, derived manifest/document state, and the design-freeze metric dictionary (§9). Follow those recipes unless the project records a deliberate exception with its reason.
 
-`OPERATIONS-MISC.md` records environment-specific operations (no-VCS backup/diff, browser/print fallback, GPU namespace, bridge bootstrap, multi-agent writers, retrospectives); it adapts this environment and never relaxes a gate.
+`OPERATIONS-MISC.md` records environment-specific operations (no-VCS backup/diff, browser/print fallback, shell GPU namespace, multi-agent writers, retrospectives); it adapts this environment and never relaxes a gate.
+
+`BLENDER-MCP-BRIDGE.md` is normative for the Blender MCP TCP bridge: protocol, clients, preflight, build-script execution, GUI-child render launch, device evidence, and troubleshooting. Read it for any GUI Blender build or render, and use the runnable tools in `scripts/` (`scripts/README.md`). It adds no stage, gate, or artifact.
 
 `INDEX.md` maps when to read each companion and states precedence. Start there when unsure, and do not duplicate a rule across files — change the owning file once.
 

@@ -1,6 +1,6 @@
 # Scenario Playbooks
 
-Version: 1.0.0
+Version: 1.0.1
 
 Normative companion to `SKILL.md` and `2D-TEXT-SCENE-GUIDELINES.md` for
 high-variance scenarios that cause expensive rework when handled generically.
@@ -283,22 +283,16 @@ report and the approval record, never a second source of truth.
 
 ## 7. Render-host preflight
 
-Before any Blender build or render, beyond `SKILL.md` §3.9:
+The host-preflight checks, required report, and failure handling are
+single-sourced in `BLENDER-MCP-BRIDGE.md` §4; render-child device and
+launch-path evidence is in §7.4/§7.6. The pipeline requirement is `SKILL.md`
+§3.9. This playbook adds only the batch rule:
 
-1. Execute a tiny request through the configured bridge; a listening port,
-   `curl`, or TCP connect is no health check.
-2. Response from a GUI session when the launch path requires one
-   (`bpy.app.background` false).
-3. Render child sees the intended GPU device, or records a deliberate CPU
-   fallback.
-4. Output directory writable, space for the expected frame count.
-5. Record Blender version, bridge host/port, launch path, device, fallback
-   in the render report.
-
-Bridge down: stop and ask the user to open the GUI Blender and start the
-add-on; never launch an unrelated background Blender and assume it recreates
-the bridge or GPU namespace. See the `blender-mcp` skill for the bridge client
-and GPU-child recipe.
+- For a multi-shot or multi-batch render, run the preflight once per batch,
+  not once per project. A GUI restart, port change, or GUI-child failure
+  invalidates the batch's earlier evidence; re-run before continuing.
+- A sample render's preflight does not authorize the full range. Record the
+  preflight report path and `generated_at` with each batch.
 
 ## 8. Cleanup after a long production
 
